@@ -1,7 +1,11 @@
+import os
+
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
- 
+
+OUTPUT_DIR = "/home/ubuntu/wireframe-site"
+
 doc = Document()
 style = doc.styles["Normal"]
 style.font.name = "Calibri"
@@ -17,18 +21,33 @@ def p(text, bold=False, italic=False):
     run.italic = italic
     return para
  
-def bullets(items):
+def centered_paragraph():
+    para = doc.add_paragraph()
+    para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    return para
+ 
+def term(label, text):
+    para = doc.add_paragraph()
+    para.add_run(label + ". ").bold = True
+    para.add_run(text)
+    return para
+ 
+def listing(items, style):
     for i in items:
-        doc.add_paragraph(i, style="List Bullet")
+        doc.add_paragraph(i, style=style)
+ 
+def bullets(items):
+    listing(items, "List Bullet")
  
 def numbers(items):
-    for i in items:
-        doc.add_paragraph(i, style="List Number")
+    listing(items, "List Number")
+ 
+def out_path(name):
+    return os.path.join(OUTPUT_DIR, name)
  
 title = doc.add_heading("Week 1 Task Report: Transforming Wireframes into Static Web Pages", level=0)
 title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-sub = doc.add_paragraph()
-sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
+sub = centered_paragraph()
 r = sub.add_run("Project: Northwind Studio landing page  |  Deliverables: index.html, styles.css, this report")
 r.italic = True
 r.font.color.rgb = RGBColor(0x60, 0x60, 0x60)
@@ -134,9 +153,7 @@ challenges = [
      "keeps the page dependency-free and fast."),
 ]
 for name, text in challenges:
-    para = doc.add_paragraph()
-    para.add_run(name + ". ").bold = True
-    para.add_run(text)
+    term(name, text)
  
 h("7. Testing and Validation", 1)
 bullets([
@@ -148,16 +165,14 @@ bullets([
 ])
  
 h("8. Screenshots", 1)
-for label, path, width in [
-    ("Desktop - 1440px", "/home/ubuntu/wireframe-site/screenshot-desktop.png", 6.0),
-    ("Tablet - 768px", "/home/ubuntu/wireframe-site/screenshot-tablet.png", 4.0),
-    ("Mobile - 375px", "/home/ubuntu/wireframe-site/screenshot-mobile.png", 2.2),
+for label, filename, width in [
+    ("Desktop - 1440px", "screenshot-desktop.png", 6.0),
+    ("Tablet - 768px", "screenshot-tablet.png", 4.0),
+    ("Mobile - 375px", "screenshot-mobile.png", 2.2),
 ]:
     cap = doc.add_paragraph()
     cap.add_run(label).bold = True
-    para = doc.add_paragraph()
-    para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    para.add_run().add_picture(path, width=Inches(width))
+    centered_paragraph().add_run().add_picture(out_path(filename), width=Inches(width))
  
 h("9. Conclusion", 1)
 p("The finished page reproduces the wireframe's structure and hierarchy while remaining semantic, "
@@ -166,5 +181,5 @@ p("The finished page reproduces the wireframe's structure and hierarchy while re
   "make the CSS dramatically simpler, and that modern intrinsic layout tools (Grid auto-fit, clamp, min) "
   "replace most of the media queries a traditional breakpoint-driven approach would need.")
  
-doc.save("/home/ubuntu/wireframe-site/Week1_Wireframe_to_Static_Page_Report.docx")
+doc.save(out_path("Week1_Wireframe_to_Static_Page_Report.docx"))
 print("saved")
