@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Northwind Studio - a static landing page built from a wireframe using semantic HTML and CSS." />
+  <title>Northwind Studio — Design & Build</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+ 
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">Northwind<strong>Studio</strong></span>
+      </a>
+ 
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" />
+      <label class="nav-toggle-label" for="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </label>
+ 
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#insights">Insights</a></li>
+          <li><a href="#contact" class="nav-cta">Get a quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+ 
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Design systems &amp; front-end</p>
+          <h1>We turn wireframes into pixel-perfect products.</h1>
+          <p class="lead">
+            Northwind Studio helps product teams ship accessible, responsive
+            interfaces — from the first grey box sketch to the last CSS token.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Start a project</a>
+            <a class="btn btn-ghost" href="#work">View our work</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>Projects shipped</dt><dd>120+</dd></div>
+            <div><dt>Avg. Lighthouse</dt><dd>98</dd></div>
+            <div><dt>Client retention</dt><dd>94%</dd></div>
+          </dl>
+        </div>
+        <div class="hero-media" aria-hidden="true">
+          <div class="mock-window">
+            <div class="mock-bar"><span></span><span></span><span></span></div>
+            <div class="mock-body">
+              <div class="mock-block tall"></div>
+              <div class="mock-lines">
+                <div class="mock-line w80"></div>
+                <div class="mock-line w60"></div>
+                <div class="mock-line w90"></div>
+                <div class="mock-line w40"></div>
+              </div>
+              <div class="mock-grid">
+                <div></div><div></div><div></div><div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <section class="section services" id="services">
+      <div class="container">
+        <header class="section-head">
+          <h2>What we do</h2>
+          <p>Three focused services that cover the path from concept to production.</p>
+        </header>
+        <ul class="card-grid">
+          <li class="card">
+            <span class="card-icon" aria-hidden="true">◧</span>
+            <h3>Wireframe to UI</h3>
+            <p>We translate low-fidelity sketches into semantic markup and a clean, tokenised CSS layer.</p>
+            <a class="link" href="#contact">Learn more<span aria-hidden="true"> →</span></a>
+          </li>
+          <li class="card">
+            <span class="card-icon" aria-hidden="true">◇</span>
+            <h3>Design systems</h3>
+            <p>Reusable components, spacing scales and colour tokens documented for the whole team.</p>
+            <a class="link" href="#contact">Learn more<span aria-hidden="true"> →</span></a>
+          </li>
+          <li class="card">
+            <span class="card-icon" aria-hidden="true">◎</span>
+            <h3>Accessibility audits</h3>
+            <p>WCAG 2.2 reviews with prioritised, practical fixes — not a 60-page PDF nobody reads.</p>
+            <a class="link" href="#contact">Learn more<span aria-hidden="true"> →</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+ 
+    <section class="section work" id="work">
+      <div class="container work-layout">
+        <div class="work-main">
+          <header class="section-head left">
+            <h2>Selected work</h2>
+            <p>A few recent builds where layout precision mattered most.</p>
+          </header>
+ 
+          <article class="post">
+            <div class="post-thumb" aria-hidden="true"></div>
+            <div class="post-body">
+              <p class="meta"><span class="tag">E-commerce</span> · 6 week build</p>
+              <h3><a href="#work">Harbour &amp; Co. storefront</a></h3>
+              <p>A responsive catalogue with a CSS Grid product wall that reflows from four columns to one without a single layout shift.</p>
+            </div>
+          </article>
+ 
+          <article class="post">
+            <div class="post-thumb" aria-hidden="true"></div>
+            <div class="post-body">
+              <p class="meta"><span class="tag">SaaS</span> · 4 week build</p>
+              <h3><a href="#work">Meridian analytics dashboard</a></h3>
+              <p>Dense data tables made readable on mobile through progressive disclosure and sticky column headers.</p>
+            </div>
+          </article>
+ 
+          <article class="post">
+            <div class="post-thumb" aria-hidden="true"></div>
+            <div class="post-body">
+              <p class="meta"><span class="tag">Non-profit</span> · 3 week build</p>
+              <h3><a href="#work">Openfield donation portal</a></h3>
+              <p>An AA-contrast, keyboard-navigable giving flow that lifted completed donations by 21%.</p>
+            </div>
+          </article>
+        </div>
+ 
+        <aside class="sidebar" aria-label="Secondary information">
+          <div class="panel">
+            <h3>Our process</h3>
+            <ol class="steps">
+              <li><strong>Analyse</strong> the wireframe and name every region.</li>
+              <li><strong>Structure</strong> it with semantic HTML landmarks.</li>
+              <li><strong>Style</strong> using tokens, Grid and Flexbox.</li>
+              <li><strong>Test</strong> at 320px, 768px and 1440px.</li>
+            </ol>
+          </div>
+          <div class="panel panel-quote">
+            <blockquote>
+              <p>“They handed back markup we could actually maintain. The mobile layout just worked.”</p>
+              <footer>— Priya N., Product Lead at Meridian</footer>
+            </blockquote>
+          </div>
+        </aside>
+      </div>
+    </section>
+ 
+    <section class="section insights" id="insights">
+      <div class="container">
+        <header class="section-head">
+          <h2>Insights</h2>
+          <p>Notes from the studio on layout, type and performance.</p>
+        </header>
+        <ul class="card-grid">
+          <li class="card note">
+            <p class="meta">12 Mar 2025</p>
+            <h3>Stop fighting breakpoints</h3>
+            <p>Intrinsic layouts with <code>minmax()</code> and <code>clamp()</code> remove most media queries.</p>
+          </li>
+          <li class="card note">
+            <p class="meta">28 Feb 2025</p>
+            <h3>Spacing is a system</h3>
+            <p>A single 4px-based scale keeps a page rhythmic and makes reviews objective.</p>
+          </li>
+          <li class="card note">
+            <p class="meta">04 Feb 2025</p>
+            <h3>Semantics pay rent</h3>
+            <p>Landmarks give screen readers a map and give your CSS sensible hooks.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+ 
+    <section class="cta" id="contact">
+      <div class="container cta-inner">
+        <div>
+          <h2>Have a wireframe ready?</h2>
+          <p>Send it over and we'll come back with a build plan within two working days.</p>
+        </div>
+        <form class="cta-form" action="#" method="post">
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@company.com" required />
+          <button class="btn btn-primary" type="submit">Request a quote</button>
+        </form>
+      </div>
+    </section>
+  </main>
+ 
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-name">Northwind<strong>Studio</strong></span>
+        </a>
+        <p>Semantic front-end for teams who care about the details.</p>
+      </div>
+      <nav aria-label="Company">
+        <h4>Company</h4>
+        <ul><li><a href="#home">About</a></li><li><a href="#work">Work</a></li><li><a href="#insights">Insights</a></li></ul>
+      </nav>
+      <nav aria-label="Services">
+        <h4>Services</h4>
+        <ul><li><a href="#services">Wireframe to UI</a></li><li><a href="#services">Design systems</a></li><li><a href="#services">Audits</a></li></ul>
+      </nav>
+      <nav aria-label="Contact">
+        <h4>Contact</h4>
+        <ul><li><a href="mailto:hello@northwind.studio">hello@northwind.studio</a></li><li><a href="tel:+441234567890">+44 1234 567 890</a></li></ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2025 Northwind Studio. All rights reserved.</p>
+      <ul><li><a href="#home">Privacy</a></li><li><a href="#home">Terms</a></li></ul>
+    </div>
+  </footer>
+</body>
+</html>
